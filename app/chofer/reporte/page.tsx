@@ -2,7 +2,8 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { getClientAuth, isFirebaseClientConfigured } from "@/lib/firebase/client";
+import { collection, getDocs, query, where } from "firebase/firestore";
+import { getClientAuth, getClientDb, isFirebaseClientConfigured } from "@/lib/firebase/client";
 import { getSession } from "@/lib/session";
 import { AppSessionUser, Camion } from "@/lib/types";
 
@@ -43,40 +44,25 @@ export default function ReporteChoferPage() {
     const currentSession = session;
 
     async function fetchCamiones() {
-      let headers: Record<string, string> = {};
+      let items: Camion[];
 
       if (currentSession.demo) {
-        headers = {
-          "x-demo-uid": currentSession.uid,
-          "x-demo-role": currentSession.role,
-        };
-      } else if (isFirebaseClientConfigured()) {
-        const currentUser = getClientAuth().currentUser;
-        if (!currentUser) {
-          throw new Error("No hay sesión activa en Firebase.");
-        }
-
-        const token = await currentUser.getIdToken();
-        headers = {
-          Authorization: `Bearer ${token}`,
-        };
+        const response = await fetch("/api/camiones", {
+          headers: { "x-demo-uid": currentSession.uid, "x-demo-role": currentSession.role },
+          cache: "no-store",
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error ?? "No se pudieron cargar camiones.");
+        items = data.camiones as Camion[];
+      } else {
+        // Use Firestore client directly — avoids Admin SDK dependency on server
+        const db = getClientDb();
+        const snap = await getDocs(query(collection(db, "camiones"), where("activo", "==", true)));
+        items = snap.docs.map((d) => ({ id: d.id, etiqueta: String(d.data().etiqueta ?? d.id), activo: true }));
       }
-
-      const response = await fetch("/api/camiones", {
-        headers,
-        cache: "no-store",
-      });
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error ?? "No se pudieron cargar camiones.");
-      }
-
-      const items = data.camiones as Camion[];
 
       setCamiones(items);
-      if (items.length) {
-        setCamionId(items[0].id);
-      }
+      if (items.length) setCamionId(items[0].id);
     }
 
     fetchCamiones().catch(() => {
