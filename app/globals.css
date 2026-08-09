@@ -202,7 +202,8 @@ body {
   border: 1.5px solid #bae6fd;
   border-radius: 0.85rem;
   box-shadow: 0 12px 32px rgba(7, 30, 61, 0.2);
-  overflow: hidden;
+  overflow-y: auto;
+  max-height: 260px;
   animation: dropIn 0.14s ease;
 }
 
