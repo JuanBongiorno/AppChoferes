@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+:root {
+  --background: #d8edf8;
+  --foreground: #071628;
+  --brand: #0c2f5e;
+  --brand-strong: #071e3d;
+  --brand-soft: #3a9ec8;
+  --surface: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+.screen-bg {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.90) 0%, rgba(200, 232, 248, 0.82) 40%, rgba(10, 38, 75, 0.50) 100%),
+    radial-gradient(circle at 82% 16%, rgba(58, 158, 200, 0.32) 0%, transparent 42%),
+    url('/app-water-bg.jpg');
+  background-size: cover, auto, cover;
+  background-position: center, center, center;
+  background-repeat: no-repeat;
+}
+
+.glass-card {
+  border: 1px solid rgba(58, 158, 200, 0.38);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 16px 40px rgba(7, 30, 61, 0.15);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  color: #0c4a6e;
+}
+
+.field input,
+.field select,
+.field textarea {
+  border-radius: 0.75rem;
+  border: 1px solid #bae6fd;
+  background: #fff;
+  padding: 0.75rem 0.85rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  color: #082f49;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--brand-soft);
+  box-shadow: 0 0 0 3px rgba(58, 158, 200, 0.28);
+}
+
+.btn-primary {
+  border: none;
+  border-radius: 0.8rem;
+  background: linear-gradient(110deg, #0c2f5e 0%, #071e3d 100%);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 26px rgba(7, 30, 61, 0.34);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(7, 30, 61, 0.42);
+}
+
+.btn-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.btn-secondary {
+  border-radius: 0.8rem;
+  border: 1.5px solid #3a9ec8;
+  background: #fff;
+  color: #0c2f5e;
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.btn-secondary:hover {
+  background: #e0f2fe;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  color: #082f49;
+}
+
+.th {
+  text-align: left;
+  padding: 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0369a1;
+  background: #f0f9ff;
+}
+
+.td {
+  padding: 0.75rem;
+  color: #082f49;
+}
+
+/* ── Login card ────────────────────────────────────────── */
+
+.login-card {
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 32px 72px rgba(7, 30, 61, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+  /* no overflow:hidden so the dropdown list can escape the card */
+  animation: cardIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+.login-logo-band {
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: linear-gradient(180deg, #f0f8ff 0%, #ddeef8 100%);
+  padding: 1.75rem 2.5rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid rgba(58, 158, 200, 0.3);
+}
+
+.login-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #3a9ec8;
+}
+
+/* Custom dropdown */
+.login-dropdown-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid #bae6fd;
+  background: #fff;
+  padding: 0.75rem 0.85rem;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  color: #082f49;
+}
+
+.login-dropdown-trigger:hover:not(:disabled),
+.login-dropdown-trigger:focus-visible {
+  border-color: #3a9ec8;
+  box-shadow: 0 0 0 3px rgba(58, 158, 200, 0.22);
+  outline: none;
+}
+
+.login-dropdown-trigger.admin-selected {
+  border-color: #fca5a5;
+  background: #fff5f5;
+}
+
+.login-dropdown-list {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1.5px solid #bae6fd;
+  border-radius: 0.85rem;
+  box-shadow: 0 12px 32px rgba(7, 30, 61, 0.2);
+  overflow: hidden;
+  animation: dropIn 0.14s ease;
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1rem;
+  cursor: pointer;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: #082f49;
+  font-size: 0.95rem;
+  transition: background 0.12s;
+}
+
+.login-dropdown-item:hover {
+  background: #f0f9ff;
+}
+
+.login-dropdown-item.is-selected {
+  background: #e0f2fe;
+  font-weight: 600;
+}
+
+.login-dropdown-item.admin-item {
+  background: #fff5f5;
+  color: #9f1239;
+  border-top: 1px solid #fee2e2;
+}
+
+.login-dropdown-item.admin-item:hover {
+  background: #fff1f2;
+}
+
+.login-dropdown-item.admin-item.is-selected {
+  background: #fce7eb;
+  font-weight: 700;
+}
+
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid #fca5a5;
+  white-space: nowrap;
+}
+
+.btn-login-submit {
+  width: 100%;
+  margin-top: 0.5rem;
+  border: none;
+  border-radius: 0.9rem;
+  background: linear-gradient(110deg, #0c2f5e 0%, #071e3d 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  padding: 0.82rem 1rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  box-shadow: 0 10px 28px rgba(7, 30, 61, 0.38);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-login-submit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, rgba(58,158,200,0.18) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.btn-login-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(7, 30, 61, 0.48);
+}
+
+.btn-login-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-login-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}

@@ -1,0 +1,166 @@
+{
+  "users": [
+    {
+      "uid": "demo-chofer1-appchoferes-com",
+      "email": "chofer1@appchoferes.com",
+      "nombre": "Cristian Chamorro",
+      "role": "chofer",
+      "activo": true
+    },
+    {
+      "uid": "demo-chofer2-appchoferes-com",
+      "email": "chofer2@appchoferes.com",
+      "nombre": "Rolando Gomez",
+      "role": "chofer",
+      "activo": true
+    },
+    {
+      "uid": "demo-chofer3-appchoferes-com",
+      "email": "chofer3@appchoferes.com",
+      "nombre": "Chofer 3",
+      "role": "chofer",
+      "activo": true
+    },
+    {
+      "uid": "demo-chofer4-appchoferes-com",
+      "email": "chofer4@appchoferes.com",
+      "nombre": "Chofer 4",
+      "role": "chofer",
+      "activo": true
+    },
+    {
+      "uid": "demo-chofer5-appchoferes-com",
+      "email": "chofer5@appchoferes.com",
+      "nombre": "Chofer 5",
+      "role": "chofer",
+      "activo": true
+    },
+    {
+      "uid": "demo-chofer6-appchoferes-com",
+      "email": "chofer6@appchoferes.com",
+      "nombre": "Chofer 6",
+      "role": "chofer",
+      "activo": true
+    },
+    {
+      "uid": "demo-chofer7-appchoferes-com",
+      "email": "chofer7@appchoferes.com",
+      "nombre": "Chofer 7",
+      "role": "chofer",
+      "activo": true
+    },
+    {
+      "uid": "demo-chofer8-appchoferes-com",
+      "email": "chofer8@appchoferes.com",
+      "nombre": "Chofer 8",
+      "role": "chofer",
+      "activo": true
+    },
+    {
+      "uid": "demo-admin-appchoferes-com",
+      "email": "admin@appchoferes.com",
+      "nombre": "Administrador",
+      "role": "admin",
+      "activo": true
+    }
+  ],
+  "camiones": [
+    {
+      "id": "CAM-01",
+      "etiqueta": "CAM-01 | Mercedes Atego",
+      "activo": true
+    },
+    {
+      "id": "CAM-02",
+      "etiqueta": "CAM-02 | Iveco Tector",
+      "activo": true
+    },
+    {
+      "id": "CAM-03",
+      "etiqueta": "CAM-03 | Scania P250",
+      "activo": true
+    },
+    {
+      "id": "CAM-04",
+      "etiqueta": "CAM-04 | VW Delivery",
+      "activo": true
+    },
+    {
+      "id": "CAM-05",
+      "etiqueta": "CAM-05 | Ford Cargo",
+      "activo": true
+    }
+  ],
+  "reportes": [
+    {
+      "id": "demo-rpt-1786228424380",
+      "usuarioId": "demo-chofer1-appchoferes-com",
+      "usuarioNombre": "Cristian Chamorro",
+      "usuarioEmail": "chofer1@appchoferes.com",
+      "role": "chofer",
+      "loginAt": "2026-08-08T22:31:11.761Z",
+      "fechaKey": "2026-08-08",
+      "camionId": "CAM-01",
+      "camionEtiqueta": "CAM-01 | Mercedes Atego",
+      "kmInicial": 22222222222,
+      "checks": {
+        "revisoAceite": true,
+        "repusoAceite": true,
+        "repusoAceiteDetalle": "22",
+        "revisoAgua": true,
+        "repusoAgua": true,
+        "repusoAguaDetalle": "222222222"
+      },
+      "observaciones": "22222222222",
+      "estado": "aprobado",
+      "sheetsStatus": "error",
+      "createdAt": "2026-08-08T22:33:44.380Z",
+      "updatedAt": "2026-08-08T22:43:47.945Z",
+      "sheetsError": "Google Sheets no configurado. Faltan GOOGLE_APPS_SCRIPT_URL o GOOGLE_APPS_SCRIPT_TOKEN."
+    },
+    {
+      "id": "demo-rpt-1786228544713",
+      "usuarioId": "demo-chofer2-appchoferes-com",
+      "usuarioNombre": "Rolando Gomez",
+      "usuarioEmail": "chofer2@appchoferes.com",
+      "role": "chofer",
+      "loginAt": "2026-08-08T22:35:32.797Z",
+      "fechaKey": "2026-08-08",
+      "camionId": "CAM-02",
+      "camionEtiqueta": "CAM-02 | Iveco Tector",
+      "kmInicial": 2222222222222,
+      "checks": {
+        "revisoAceite": true,
+        "repusoAceite": true,
+        "repusoAceiteDetalle": "222222",
+        "revisoAgua": true,
+        "repusoAgua": false,
+        "repusoAguaDetalle": ""
+      },
+      "observaciones": "22222222",
+      "estado": "aprobado",
+      "sheetsStatus": "error",
+      "createdAt": "2026-08-08T22:35:44.713Z",
+      "updatedAt": "2026-08-08T22:43:49.485Z",
+      "sheetsError": "Google Sheets no configurado. Faltan GOOGLE_APPS_SCRIPT_URL o GOOGLE_APPS_SCRIPT_TOKEN."
+    }
+  ],
+  "problemas": [
+    {
+      "id": "demo-prb-1786228941999",
+      "usuarioId": "demo-chofer1-appchoferes-com",
+      "usuarioNombre": "Cristian Chamorro",
+      "usuarioEmail": "chofer1@appchoferes.com",
+      "role": "chofer",
+      "loginAt": "2026-08-08T22:42:15.754Z",
+      "fechaKey": "2026-08-08",
+      "camionId": "CAM-01",
+      "camionEtiqueta": "CAM-01 | Mercedes Atego",
+      "problemaTitulo": "22222",
+      "problemaDetalle": "2222222",
+      "estado": "aprobado",
+      "createdAt": "2026-08-08T22:42:21.999Z",
+      "updatedAt": "2026-08-08T22:44:22.928Z"
+    }
+  ]
+}
