@@ -42,6 +42,9 @@ yarn-error.log*
 # excel exports generados localmente
 *.xlsx
 
+# service account key
+*.json
+
 # archivos de logo/imagen sin procesar en la raíz (van en /public)
 /logo*.png
 /LOGOV3*
