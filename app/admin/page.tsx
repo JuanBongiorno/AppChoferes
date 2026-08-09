@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { signOut } from "firebase/auth";
-import { getClientAuth, isFirebaseClientConfigured } from "@/lib/firebase/client";
+import { collection, getDocs, orderBy, query } from "firebase/firestore";
+import { getClientAuth, getClientDb, isFirebaseClientConfigured } from "@/lib/firebase/client";
 import { clearSession, getSession } from "@/lib/session";
 import { AppSessionUser, EstadoRevision, ProblemaRecord, ReporteRecord } from "@/lib/types";
 
@@ -98,32 +99,28 @@ export default function AdminPage() {
       }
 
       try {
-        const headers = await buildAuthHeaders(session);
-
-        const [dailyResponse, problemsResponse] = await Promise.all([
-          fetch("/api/reportes", {
-            headers,
-            cache: "no-store",
-          }),
-          fetch("/api/problemas", {
-            headers,
-            cache: "no-store",
-          }),
-        ]);
-
-        if (!dailyResponse.ok) {
-          throw new Error(await readErrorMessage(dailyResponse, "No se pudieron cargar reportes diarios."));
+        if (session.demo) {
+          const headers = await buildAuthHeaders(session);
+          const [dailyResponse, problemsResponse] = await Promise.all([
+            fetch("/api/reportes", { headers, cache: "no-store" }),
+            fetch("/api/problemas", { headers, cache: "no-store" }),
+          ]);
+          if (!dailyResponse.ok) throw new Error(await readErrorMessage(dailyResponse, "No se pudieron cargar reportes diarios."));
+          if (!problemsResponse.ok) throw new Error(await readErrorMessage(problemsResponse, "No se pudieron cargar reportes de problemas."));
+          const dailyData = await dailyResponse.json();
+          const problemsData = await problemsResponse.json();
+          setDailyReports(dailyData.reports as ReporteRecord[]);
+          setProblemReports(problemsData.problems as ProblemaRecord[]);
+        } else {
+          // Use Firestore client directly — avoids Admin SDK dependency on server
+          const db = getClientDb();
+          const [dailySnap, problemsSnap] = await Promise.all([
+            getDocs(query(collection(db, "reportes"), orderBy("createdAt", "desc"))),
+            getDocs(query(collection(db, "problemas"), orderBy("createdAt", "desc"))),
+          ]);
+          setDailyReports(dailySnap.docs.map((d) => ({ id: d.id, ...d.data() } as ReporteRecord)));
+          setProblemReports(problemsSnap.docs.map((d) => ({ id: d.id, ...d.data() } as ProblemaRecord)));
         }
-
-        if (!problemsResponse.ok) {
-          throw new Error(await readErrorMessage(problemsResponse, "No se pudieron cargar reportes de problemas."));
-        }
-
-        const dailyData = await dailyResponse.json();
-        const problemsData = await problemsResponse.json();
-
-        setDailyReports(dailyData.reports as ReporteRecord[]);
-        setProblemReports(problemsData.problems as ProblemaRecord[]);
       } catch (unknownError) {
         const message =
           unknownError instanceof Error
