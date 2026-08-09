@@ -7,6 +7,7 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import { getClientAuth, getClientDb, isFirebaseClientConfigured } from "@/lib/firebase/client";
 import { saveSession } from "@/lib/session";
+import { LOGIN_USER_LIST } from "@/lib/constants";
 import { UserRole } from "@/lib/types";
 
 interface UserDoc {
@@ -14,20 +15,11 @@ interface UserDoc {
   role: UserRole;
 }
 
-interface LoginUserOption {
-  uid: string;
-  email: string;
-  nombre: string;
-  role: UserRole;
-}
-
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(LOGIN_USER_LIST[0]?.email ?? "");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [users, setUsers] = useState<LoginUserOption[]>([]);
-  const [isLoadingUsers, setIsLoadingUsers] = useState(true);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -41,47 +33,6 @@ export default function LoginPage() {
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  useEffect(() => {
-    let isMounted = true;
-
-    async function loadUsers() {
-      setIsLoadingUsers(true);
-      try {
-        const response = await fetch("/api/usuarios", { cache: "no-store" });
-        const data = (await response.json()) as { users?: LoginUserOption[]; error?: string };
-
-        if (!response.ok) {
-          throw new Error(data.error ?? "No se pudo cargar la lista de usuarios.");
-        }
-
-        const nextUsers = data.users ?? [];
-        if (!isMounted) {
-          return;
-        }
-
-        setUsers(nextUsers);
-        if (nextUsers.length > 0) {
-          setEmail((current) => current || nextUsers[0].email);
-        }
-      } catch {
-        if (!isMounted) {
-          return;
-        }
-        setUsers([]);
-      } finally {
-        if (isMounted) {
-          setIsLoadingUsers(false);
-        }
-      }
-    }
-
-    void loadUsers();
-
-    return () => {
-      isMounted = false;
-    };
   }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -152,7 +103,7 @@ export default function LoginPage() {
     }
   }
 
-  const selectedUser = users.find((u) => u.email === email) ?? null;
+  const selectedUser = LOGIN_USER_LIST.find((u) => u.email === email) ?? null;
 
   return (
     <div className="screen-bg flex min-h-screen items-center justify-center p-4">
@@ -182,21 +133,20 @@ export default function LoginPage() {
 
           <form onSubmit={onSubmit} className="space-y-4">
 
-            {/* Custom dropdown or email fallback */}
-            {users.length > 0 ? (
-              <div className="field" ref={dropdownRef}>
-                <span>Usuario</span>
-                <div className="relative">
-                  <button
-                    type="button"
-                    onClick={() => !isLoadingUsers && !isLoading && setDropdownOpen((o) => !o)}
-                    disabled={isLoadingUsers || isLoading}
-                    className={`login-dropdown-trigger${selectedUser?.role === "admin" ? " admin-selected" : ""}`}
-                  >
+            {/* Custom dropdown */}
+            <div className="field" ref={dropdownRef}>
+              <span>Usuario</span>
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => !isLoading && setDropdownOpen((o) => !o)}
+                  disabled={isLoading}
+                  className={`login-dropdown-trigger${selectedUser?.role === "admin" ? " admin-selected" : ""}`}
+                >
                     <span className="flex items-center gap-2">
                       {selectedUser?.role === "admin" && <span className="admin-badge">Admin</span>}
                       <span className={selectedUser?.role === "admin" ? "font-semibold text-rose-800" : "text-sky-950"}>
-                        {selectedUser?.nombre ?? (isLoadingUsers ? "Cargando..." : "Seleccionar...")}
+                        {selectedUser?.nombre ?? "Seleccionar..."}
                       </span>
                     </span>
                     <svg
@@ -209,8 +159,8 @@ export default function LoginPage() {
 
                   {dropdownOpen && (
                     <ul className="login-dropdown-list">
-                      {users.map((user) => (
-                        <li key={user.uid}>
+                      {LOGIN_USER_LIST.map((user) => (
+                        <li key={user.email}>
                           <button
                             type="button"
                             onClick={() => { setEmail(user.email); setDropdownOpen(false); }}
@@ -230,18 +180,7 @@ export default function LoginPage() {
                   )}
                 </div>
               </div>
-            ) : (
-              <label className="field">
-                <span>Email</span>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  required
-                  placeholder="chofer1@appchoferes.com"
-                />
-              </label>
-            )}
+
 
             {/* Password with show/hide toggle */}
             <div className="field">

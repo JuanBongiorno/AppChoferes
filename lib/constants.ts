@@ -66,6 +66,9 @@ export const DEFAULT_USERS: DefaultUserSeed[] = [
   },
 ];
 
+// Safe to import client-side — no passwords exposed
+export const LOGIN_USER_LIST = DEFAULT_USERS.map(({ email, nombre, role }) => ({ email, nombre, role }));
+
 export const DEFAULT_CAMIONES = [
   { id: "CAM-01", etiqueta: "CAM-01 | AG750LG", activo: true },
   { id: "CAM-02", etiqueta: "CAM-02 | LBW981", activo: true },
